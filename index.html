@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123f39">
+  <meta name="description" content="التقويم الهجري لمأتم المرخ في البحرين، مع مواقيت الصلاة والمناسبات الدينية ومواعيد المجالس.">
+  <title>تقويم مأتم المرخ | البحرين</title>
+  <link rel="icon" href="markh-logo.webp">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="calendar-data.js"></script>
+  <script defer src="meetings.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#calendar">انتقل إلى التقويم</a>
+  <header class="mast">
+    <div class="wrap mast-inner">
+      <div class="brand"><img src="markh-logo.webp" alt="شعار مأتم المرخ" width="50" height="50"><div><b>مأتم المرخ</b><small>مملكة البحرين</small></div></div>
+      <a class="profile" href="https://www.instagram.com/matamalmarkh/">حساب المأتم <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="site-title">
+      <div><div class="edition">التقويم الهجري <span> / </span> ١٤٤٨ هـ</div><h1 id="site-title">تقويم مأتم المرخ</h1></div>
+      <div class="date-stamp" aria-live="polite"><strong id="hero-number">١٤٤٨</strong><div><b id="hero-month">هـ</b><small id="hero-civil"></small></div></div>
+    </section>
+    <noscript><p>يحتاج عرض الأيام والمواقيت إلى تفعيل JavaScript في المتصفح.</p></noscript>
+    <p id="coverage" hidden></p>
+    <div class="layout">
+      <div class="column">
+        <section class="card calendar" id="calendar" aria-labelledby="month-title">
+          <div class="card-head"><div><div class="eyebrow">التقويم الشهري</div><h2 id="month-title">أشهر السنة</h2></div><button class="today" id="today" type="button">اليوم</button></div>
+          <div class="month-controls">
+            <button id="previous" type="button" aria-label="الشهر السابق">→</button>
+            <select id="month" aria-label="اختر الشهر الهجري"></select>
+            <button id="next" type="button" aria-label="الشهر التالي">←</button>
+            <span class="range" id="civil-range"></span>
+          </div>
+          <div class="week" aria-hidden="true"><span>السبت</span><span>الأحد</span><span>الاثنين</span><span>الثلاثاء</span><span>الأربعاء</span><span>الخميس</span><span>الجمعة</span></div>
+          <div class="grid" id="days" role="group" aria-labelledby="month-title"></div>
+          <div class="legend"><span><i class="dot occasion"></i> مناسبة دينية</span><span><i class="dot majlis"></i> مجلس المأتم</span><small>الرقم الصغير ميلادي</small></div>
+        </section>
+        <section class="card" aria-labelledby="prayer-title">
+          <div class="card-head"><div><div class="eyebrow" id="prayer-date">بتوقيت البحرين</div><h2 id="prayer-title">مواقيت الصلاة</h2></div><a class="source" href="https://taqweemalhadee.com/">تقويم الهادي ↗</a></div>
+          <dl class="prayers" id="prayers"></dl>
+        </section>
+      </div>
+      <aside class="column" aria-label="تفاصيل اليوم المحدد">
+        <section class="card agenda" aria-labelledby="agenda-title">
+          <div class="card-head"><div><div class="eyebrow" id="selected-civil"></div><h2 id="agenda-title">مناسبات اليوم</h2></div></div>
+          <div class="observance" id="occasion"></div>
+          <h3>مجالس المأتم</h3><div id="sessions"></div>
+        </section>
+        <section class="card acts" aria-labelledby="acts-title">
+          <h2 id="acts-title">أهم مستحبات اليوم</h2>
+          <ul id="acts"></ul>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <footer class="wrap"><span>مأتم المرخ · مملكة البحرين</span><span>١٤٤٨ هـ</span></footer>
+</body>
+</html>
