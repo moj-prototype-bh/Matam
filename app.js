@@ -9,6 +9,8 @@
   const monthYear = new Intl.DateTimeFormat("ar-BH-u-ca-gregory-nu-arab", { timeZone: "UTC", month: "long", year: "numeric" });
   const bahrainDate = new Intl.DateTimeFormat("en-CA", {timeZone: "Asia/Bahrain", year: "numeric", month: "2-digit", day: "2-digit"});
   const byId = id => document.getElementById(id);
+  const dayDialog = byId("day-dialog");
+  const mobileView = window.matchMedia("(max-width: 800px), (pointer: coarse) and (max-height: 600px)");
   const stamp = iso => new Date(iso + "T12:00:00Z");
   const dateParts = bahrainDate.formatToParts(new Date()).reduce((parts, item) => {
     parts[item.type] = item.value;
@@ -60,6 +62,7 @@
     const button = node("button");
     button.type = "button";
     button.dataset.date = item.iso;
+    if (mobileView.matches) button.setAttribute("aria-haspopup", "dialog");
     button.setAttribute("aria-pressed", String(selected.iso === item.iso));
     if (item.iso === today) button.setAttribute("aria-current", "date");
     const label = [number.format(item.day) + " " + months[item.month], civil.format(stamp(item.iso)), item.occasion];
@@ -104,12 +107,15 @@
     byId("hero-month").textContent = months[day.month] + " " + year;
     byId("hero-civil").textContent = dateLabel;
     byId("selected-civil").textContent = dateLabel;
-    byId("occasion").textContent = day.occasion || "لا توجد مناسبة دينية مدرجة لهذا اليوم.";
-    const sessions = agenda.get(day.iso) || [];
-    byId("sessions").replaceChildren(...(sessions.length ? sessions.map(renderSession) : [node("p", "لا توجد مجالس معلنة لهذا اليوم في التقويم.", "empty")]));
-    byId("acts").replaceChildren(...dailyActs(day).map(text => node("li", text)));
     byId("prayer-date").textContent = dateLabel + " · بتوقيت البحرين";
-    byId("prayers").replaceChildren(...prayers.map((name, i) => {
+    renderDetails(day);
+  }
+  function renderDetails(day, prefix = "") {
+    byId(prefix + "occasion").textContent = day.occasion || "لا توجد مناسبة دينية مدرجة لهذا اليوم.";
+    const sessions = agenda.get(day.iso) || [];
+    byId(prefix + "sessions").replaceChildren(...(sessions.length ? sessions.map(renderSession) : [node("p", "لا توجد مجالس معلنة لهذا اليوم في التقويم.", "empty")]));
+    byId(prefix + "acts").replaceChildren(...dailyActs(day).map(text => node("li", text)));
+    byId(prefix + "prayers").replaceChildren(...prayers.map((name, i) => {
       const entry = node("div");
       entry.append(node("dt", name), node("dd", clockText(day.clock.slice(4 * i, 4 * i + 4))));
       return entry;
@@ -130,6 +136,23 @@
     if (!button) return;
     show(byDate.get(button.dataset.date));
     byId("days").querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
+    if (mobileView.matches) {
+      byId("dialog-date").textContent = number.format(selected.day) + " " + months[selected.month] + " " + year;
+      byId("dialog-civil").textContent = byId("hero-civil").textContent;
+      renderDetails(selected, "dialog-");
+      dayDialog.showModal();
+      dayDialog.querySelector(".dialog-body").scrollTop = 0;
+    }
+  });
+  dayDialog.addEventListener("click", event => {
+    if (event.target === dayDialog) dayDialog.close();
+  });
+  mobileView.addEventListener("change", () => {
+    if (!mobileView.matches && dayDialog.open) dayDialog.close();
+    for (const button of byId("days").querySelectorAll("button")) {
+      if (mobileView.matches) button.setAttribute("aria-haspopup", "dialog");
+      else button.removeAttribute("aria-haspopup");
+    }
   });
   if (!byDate.has(today)) {
     const coverage = byId("coverage");

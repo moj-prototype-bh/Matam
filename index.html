@@ -7,10 +7,10 @@
   <meta name="description" content="التقويم الهجري لمأتم المرخ في البحرين، مع مواقيت الصلاة والمناسبات الدينية ومواعيد المجالس.">
   <title>تقويم مأتم المرخ | البحرين</title>
   <link rel="icon" href="markh-logo.webp">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=cebe9617">
   <script defer src="calendar-data.js"></script>
   <script defer src="meetings.js"></script>
-  <script defer src="app.js"></script>
+  <script defer src="app.js?v=446afa1c"></script>
 </head>
 <body>
   <a class="skip" href="#calendar">انتقل إلى التقويم</a>
@@ -59,6 +59,18 @@
       </aside>
     </div>
   </main>
+  <dialog id="day-dialog" aria-labelledby="dialog-date" aria-describedby="dialog-civil">
+    <header class="dialog-head">
+      <div><h2 id="dialog-date"></h2><p id="dialog-civil"></p></div>
+      <form method="dialog"><button type="submit" autofocus>إغلاق</button></form>
+    </header>
+    <div class="dialog-body">
+      <section><h3>مناسبات اليوم</h3><p id="dialog-occasion" class="observance"></p></section>
+      <section><h3>مجالس المأتم</h3><div id="dialog-sessions"></div></section>
+      <section><h3>مواقيت الصلاة</h3><dl id="dialog-prayers" class="prayers"></dl></section>
+      <section><h3>أهم مستحبات اليوم</h3><ul id="dialog-acts"></ul></section>
+    </div>
+  </dialog>
   <footer class="wrap"><span>مأتم المرخ · مملكة البحرين</span><span>١٤٤٨ هـ</span></footer>
 </body>
 </html>
